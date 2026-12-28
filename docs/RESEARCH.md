@@ -81,7 +81,7 @@ with an immutable Hugging Face repository revision and Apache-2.0 metadata. The 
 INFERENCE.md for actual Linux model tests. Decision-model accuracy, latency and
 coexistence with speech need measurement; “fraction of a second” is not verified.
 
-## Microphone verdict: concrete API found; payload probe compiled on Opti3
+## Microphone verdict: concrete API found; payload probe compiled on Build Host
 
 [PSBox's capture implementation](https://github.com/RafaelNGP/xbox-cloud-gaming-ps5/blob/3cc78a1e0d3bf63e31beb1d212365d1b4370a227/src/media/audio_in_ps5.cpp)
 uses sceAudioInInit, sceAudioInOpen, sceAudioInInput, sceAudioInClose and
@@ -139,7 +139,7 @@ worth building, not verification on 12.40. Native-title creation, package assemb
 bundled model integrity and runtime compatibility are separate acceptance gates.
 No zip or arbitrary file has been renamed to .pkg.
 
-## Opti3 build evidence — 2026-10-19
+## Build Host build evidence — 2026-10-19
 
 The Docker image, SDK hello-world, Muse notification payload, AudioIn probe and C
 approval-gate object now compile. Linux gate tests pass under ASan and UBSan.

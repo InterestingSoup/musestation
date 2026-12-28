@@ -15,7 +15,7 @@ result = subprocess.run([
     str(root / "assets/inference"), str(root / "dist/inference-check.wav"),
 ])
 usage = resource.getrusage(resource.RUSAGE_CHILDREN)
-report = {"environment": "Linux x86_64 Docker on Opti3; NOT PS5", "exit_code": result.returncode,
+report = {"environment": "Linux x86_64 Docker on Build Host; NOT PS5", "exit_code": result.returncode,
           "wall_seconds": round(time.monotonic() - started, 3),
           "max_rss_kib": usage.ru_maxrss, "cpu_user_seconds": round(usage.ru_utime, 3),
           "cpu_system_seconds": round(usage.ru_stime, 3)}

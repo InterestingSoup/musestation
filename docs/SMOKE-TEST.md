@@ -1,5 +1,7 @@
 # MuseStation hardware smoke test
 
+> Replace example address `192.0.2.20` with your private relay address.
+
 For first boot, update settings and network isolation, start with
 [the arrival-day guide](FIRST-DAY.md).
 
@@ -50,7 +52,7 @@ not the owner's Slim on 12.40. Neither result qualifies MuseStation's package pa
 ## Hybrid with Muse and generated native apps
 
 1. Start in Hybrid with Muse. Enter the actual console IP and relay URL in setup;
-   the deployed Opti3 endpoint is `http://192.168.5.54:8860`. Leave AudioIn blank
+   the deployed Build Host endpoint is `http://192.0.2.20:8860`. Leave AudioIn blank
    for the typed test. Provision the separate console key from the operator's
    private config; never use the provider key. Payload status and paths are
    install-time inputs. A public relay origin must be rejected by setup.
@@ -91,7 +93,7 @@ not the owner's Slim on 12.40. Neither result qualifies MuseStation's package pa
    running title confirms launch. Closing early can unmount the source during copy.
    Console recovery of already-approved jobs is not implemented; the relay retains
    the job and logs. Do not blindly submit a second install after uncertainty.
-7. Reopen MuseStation after handoff and confirm installer logs reach Opti3.
+7. Reopen MuseStation after handoff and confirm installer logs reach Build Host.
    If the helper cannot access the package or maintain its journal, installation
    must fail visibly before the OS install call.
    READY confirms only the authenticated helper connection. AppInstUtil is loaded

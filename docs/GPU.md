@@ -91,7 +91,7 @@ then falls back to libc when it cannot serve an allocation. Runtime status
 reports its current/peak mapped bytes and libc fallback count. Available
 physical capacity must be measured on the actual console.
 
-## Reproduce in Docker on Opti3
+## Reproduce in Docker on Build Host
 
 ```sh
 python3 scripts/inference-fetch-gpu.py
@@ -120,7 +120,7 @@ model weights, `.git` metadata and private install configuration are excluded.
 ## Compile verification
 
 The pinned RADV archive, all ggml Vulkan shaders, Qwen, Whisper and Qwen3-TTS
-archives compiled in Docker on Opti3. The complete native title linked,
+archives compiled in Docker on Build Host. The complete native title linked,
 converted to the console ELF format and passed SELF integrity inspection on
 2026-10-19. The final integration build is recorded in
 `logs/native-gpu-final-build.log`; the driver build is recorded in
@@ -144,7 +144,7 @@ serial unload/reload evidence is in [the speech report](../inference/NEURAL-SPEE
 4. Listen to the neural reply. Verify the unloaded-model status during speech,
    then submit another request to test lazy reload.
 5. Repeat with explicit CPU recovery mode and verify CPU labels. Do not compare
-   measurements from Opti3 with claimed console performance.
+   measurements from Build Host with claimed console performance.
 6. On any returned GPU failure, verify the fallback reason was uploaded. A
    title crash requires restart and recovery-log upload before further testing.
 

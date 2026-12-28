@@ -21,7 +21,7 @@ Build with `MUSE_NEURAL_TTS=ON`. `scripts/neural-check.sh` builds and executes t
 
 ## Measured host check
 
-The real-model short check passed in Docker on Opti3 with a one-CPU limit and a 3 GiB memory cap. It generated 74,880 mono PCM16 samples at 24 kHz (3.120 seconds); Whisper transcribed “Your plan is ready. Press cross to approve.” exactly. Loading took 0.983 seconds and synthesis took 21.009 seconds under that CPU limit. Peak process RSS was 2,490,224 KiB (about 2.375 GiB). The earlier 2 GiB run was killed at the container limit while reserving the audio decoder graph; the later successful run is not described as fitting 2 GiB.
+The real-model short check passed in Docker on Build Host with a one-CPU limit and a 3 GiB memory cap. It generated 74,880 mono PCM16 samples at 24 kHz (3.120 seconds); Whisper transcribed “Your plan is ready. Press cross to approve.” exactly. Loading took 0.983 seconds and synthesis took 21.009 seconds under that CPU limit. Peak process RSS was 2,490,224 KiB (about 2.375 GiB). The earlier 2 GiB run was killed at the container limit while reserving the audio decoder graph; the later successful run is not described as fitting 2 GiB.
 
 Evidence: `logs/neural-short-check.log`, `dist/neural-voice-preview.wav`, and `dist/neural-voice-preview.json`. These CPU figures are not PS5 timings. The native Vulkan path uses the platform allocator and serial model unloading; its actual speed, free-memory margin and sound output need the owner's console. Replies are fully synthesized into a WAV before playback; there is no claimed streaming first-audio latency.
 

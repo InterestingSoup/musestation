@@ -69,13 +69,13 @@ The exact contract and pinned upstream evidence are in
 [docs/MUSE-EXCHANGE.md](docs/MUSE-EXCHANGE.md#title-inventory-before-approval) and
 [docs/PACKAGING.md](docs/PACKAGING.md#deferred-zip-delivery-and-updates).
 
-## Opti3 exchange amendment — 2026-10-19 (current)
+## Build Host exchange amendment — 2026-10-19 (current)
 
-The user selected an Opti3 Docker relay that receives Muse plans/source, saves
+The user selected a Docker relay that receives Muse plans/source, saves
 jobs, compiles native packages and serves them to MuseStation. This supersedes
 mandatory Muse SDK/Bluetooth enrollment and Muse-hosted compilation below.
 
-- Muse owns plans and generated source. Opti3 owns durable requests, exact-revision
+- Muse owns plans and generated source. Build Host owns durable requests, exact-revision
   approvals, compilation, packaging, artifact storage and diagnostic exchange.
 - Start with a local exchange folder. An authenticated provider API supports a
   connector pushing responses and polling requests; no undocumented Muse endpoint
@@ -86,12 +86,12 @@ mandatory Muse SDK/Bluetooth enrollment and Muse-hosted compilation below.
   or interrupted build needs a new request and approval. Code cannot select shell
   commands, images, dependencies, title identity or host paths.
 - The PS5 downloads, checks, installs and launches the package using the existing
-  installer helper. Opti3 does not initiate an unsolicited installation. Firmware
+  installer helper. Build Host does not initiate an unsolicited installation. Firmware
   compatibility and all console behavior still require the owner's hardware test.
 - New requests can survive console restart while awaiting a plan. The server
   keeps approved jobs; automatic console recovery of an already-approved build
   is separate work and is not advertised. Keep the title open through installation.
-- The current transport is trusted-LAN HTTP. Provider credentials stay on Opti3.
+- The current transport is trusted-LAN HTTP. Provider credentials stay on Build Host.
   No public endpoint or Muse account connection is established by entering an IP.
 - Console endpoints require a separate install-time key. Request IDs and exact
   bodies are saved before submission; a lost response is recoverable by ID.
@@ -175,8 +175,8 @@ not change the owner's hardware-test role or the firmware constraint.
 
 ## Build-host update — 2026-10-19
 
-The user subsequently authorized SSH deployment and Docker compilation on Opti3.
-The working directory is /home/opti3/services/ps5-muse, under its existing services
+The user subsequently authorized SSH deployment and Docker compilation on Build Host.
+The working directory is /srv/ps5-muse, under its existing services
 directory. This replaces the original MacBook-only location constraint below;
 Docker compilation and owner-only hardware verification remain mandatory.
 
@@ -185,7 +185,7 @@ Docker compilation and owner-only hardware verification remain mandatory.
 - User-owned PS5 Slim, firmware 12.40. Never update past 13.60.
 - The jailbreak must be reapplied after every reboot. Homebrew is unavailable
   until then. The console is homebrew-only; account/console bans are a risk.
-- All compilation runs in Docker on the authorized Opti3 build host. The public
+- All compilation runs in Docker on the authorized Build Host build host. The public
   ps5-payload-dev/sdk supplies prospero-clang targeting x86_64-pc-freebsd.
 - No claim of on-console verification by Codex or Muse. The user is the hardware
   test loop when the console arrives, expected early November 2026.
@@ -245,7 +245,7 @@ transcribing → preview → building → done/error. Keep artifacts with their 
 transcript and logs.
 
 Develop the server in Docker on the MacBook. Root Docker Compose and environment
-configuration must support later migration to Opti3/Coolify. Muse supplies the
+configuration must support later migration to Build Host/Coolify. Muse supplies the
 server implementation; do not add provider UI or unrelated server voice/build code.
 
 ### Built artifacts and installation

@@ -1,5 +1,7 @@
 # MuseStation 01.005.000 — title inventory and runtime installer loading
 
+> Replace example address `192.0.2.20` with your private relay address.
+
 Build output and log paths below refer to the developer’s retained verification
 files. They are not downloads in this Git checkout; public binary release assets
 have not been uploaded.
@@ -7,7 +9,7 @@ have not been uploaded.
 This candidate implements the user's ordered follow-up: title allocation first,
 AppInstUtil runtime loading second. ZIP installation and folder updates remain
 deferred pending confirmation of the required firmware-12.40 environment.
-All compilation and execution evidence is from Docker on Opti3 and host fixtures.
+All compilation and execution evidence is from Docker on Build Host and host fixtures.
 No PS5 installation, voice, inference or launch verification is claimed.
 
 ## Behavior
@@ -51,7 +53,7 @@ The package and matching source archive (`dist/pkg-v6/musestation-corresponding-
 have adjacent checksums; release.json (`dist/pkg-v6/release.json`) records their
 sizes, hashes and verification evidence. Previous candidates remain preserved.
 
-The complete Vulkan/OpenGL/voice app rebuilt in Docker on Opti3 with
+The complete Vulkan/OpenGL/voice app rebuilt in Docker on Build Host with
 `MUSE_GPU=1`, `MUSE_NATIVE_VERSION=01.005.000`, and one compile job.
 The immutable compiler image was
 `sha256:fb763b1836b5c05b89e54d1f8d6d3621c30682931744aa5c2c56fb2d8c7815f2`;
@@ -95,7 +97,7 @@ this release; the native kit's intermediate archive is not a model-bundled relea
 - Deployment record (`logs/title-inventory-deployment.json`): image, stopped-service
   backup, health/worker state, private interface bindings, credential separation
   and the user-approved Homepage labels. The relay remains at
-  `http://192.168.5.54:8860`; provider access remains Opti3 loopback port 8861.
+  `http://192.0.2.20:8860`; provider access remains Build Host loopback port 8861.
 
 The upstream audit (`logs/title-inventory-upstream-audit.json`) records fresh SDK,
 Relapse and ShadowMountPlus checks. Source support and successful compilation do

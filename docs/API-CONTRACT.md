@@ -1,6 +1,6 @@
 # MuseStation local jobs and Muse client contract
 
-Current source defaults to **Hybrid / Muse**; experimental Local mode keeps its jobs, inference and logs offline. The Opti3 relay implements transcript submission, asynchronous plans, revision-bound approval, compilation, packages and log storage. [MUSE-EXCHANGE.md](MUSE-EXCHANGE.md) is authoritative for the current relay schemas, client-generated request IDs, separate console/provider credentials and limits. Earlier optional audio/model endpoints below describe proposed adapters, not connected Muse services. Host fixtures exercise the implemented client/relay; Muse's production connector and PS5 behavior remain unverified.
+Current source defaults to **Hybrid / Muse**; experimental Local mode keeps its jobs, inference and logs offline. The Build Host relay implements transcript submission, asynchronous plans, revision-bound approval, compilation, packages and log storage. [MUSE-EXCHANGE.md](MUSE-EXCHANGE.md) is authoritative for the current relay schemas, client-generated request IDs, separate console/provider credentials and limits. Earlier optional audio/model endpoints below describe proposed adapters, not connected Muse services. Host fixtures exercise the implemented client/relay; Muse's production connector and PS5 behavior remain unverified.
 
 ## Local jobs and mode changes
 

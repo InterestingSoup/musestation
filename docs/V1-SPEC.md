@@ -91,7 +91,7 @@ addresses are never compiled into the app. Settings persist outside package asse
 The root Compose file provides a build profile and an intentionally unconfigured
 Muse image slot. Muse owns the server image and its environment contract. No
 production server is deployed or claimed operational by this project. The gadget
-can be repointed at Opti3/Coolify without recompilation. Provider: Muse is the only
+can be repointed at Build Host/Coolify without recompilation. Provider: Muse is the only
 provider UI.
 
 See [NATIVE-APP.md](NATIVE-APP.md) for build commands and runtime limits,

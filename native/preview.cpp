@@ -131,7 +131,7 @@ int main(int argc, char **argv) {
   v.connection_muse=false; add("connections-providers",v);
   v=base(); v.local=false; v.provider="Muse"; v.screen=muse::Screen::planning;
   v.model="Muse / Whisper: CPU"; v.speech="Qwen neural voice";
-  v.detail="Muse is preparing your plan through the Opti3 relay.";
+  v.detail="Muse is preparing your plan through the build relay.";
   v.status="Waiting for Muse. Nothing builds until you review and approve the plan.";
   add("plan-waiting",v);
   v=base(); v.local=false; v.provider="Muse"; v.screen=muse::Screen::setup;
@@ -150,7 +150,7 @@ int main(int argc, char **argv) {
   add("creations-list",v);
   v=base(); v.local=false; v.provider="Muse"; v.screen=muse::Screen::setup;
   v.field="Relay address (private LAN HTTP only)"; v.step_count=7; v.field_index=2;
-  v.edit="http://192.168.5.54:8860"; v.qr_url="http://192.168.5.54:8860/setup";
+  v.edit="http://192.168.1.20:8860"; v.qr_url="http://192.168.1.20:8860/setup";
   v.caps=true; v.key=12; v.error="Token filled in from the relay. Press R1 through the optional fields.";
   add("setup-qr-caps",v);
   v=base(); v.screen=muse::Screen::request; v.edit="make a paddle game with a score";

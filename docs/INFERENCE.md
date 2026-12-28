@@ -107,7 +107,7 @@ null state and invalid characters (`logs/inference-locale-check.log`).
 The current GPU title is built through [the native build recipe](NATIVE-APP.md)
 and [the GPU dependency recipe](GPU.md), including the final complete native
 link. To rebuild the separate CPU compatibility archives, run these commands on
-Opti3 inside the existing Docker toolchain image:
+Build Host inside the existing Docker toolchain image:
 
 ```sh
 python3 scripts/inference-fetch-sources.py
@@ -144,7 +144,7 @@ Small-model failures remain visible and are never replaced by canned source.
 The original 0.8B/eSpeak CPU build passed native archive compilation and a Linux
 harness on 2026-10-19. Its cold test (load, draft, eight intents, eSpeak, Whisper
 and silence rejection) took 11.990 seconds and peaked at 845,284 KiB RSS with a
-2 GB container limit. These are historical Opti3 measurements for different
+2 GB container limit. These are historical Build Host measurements for different
 weights and speech, not performance claims for the current release or the PS5.
 See `logs/inference-host-metrics.json`, `logs/inference-compile.log`,
 `logs/inference-data-build.log`, `logs/inference-model-download.log` and

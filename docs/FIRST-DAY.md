@@ -1,12 +1,14 @@
 # PS5 arrival-day guide for MuseStation
 
+> Replace example address `192.0.2.20` with your private relay address.
+
 Prepared 2026-10-19 for the owner's PS5 Slim, expected firmware **12.40**.
 This guide accompanies the **01.005.000 experimental candidate**. Builds and
 package checks passed on the build host; no PS5 installation, voice, GPU or
 generated-app launch test has happened.
 
-The network arrangement is **PS5 ↔ private LAN ↔ Opti3 ↔ Muse**. The PS5 gets
-local connectivity but no Internet access. Opti3 keeps its Internet connection.
+The network arrangement is **PS5 ↔ private LAN ↔ Build Host ↔ Muse**. The PS5 gets
+local connectivity but no Internet access. Build Host keeps its Internet connection.
 This is an application relay, not a general Internet proxy for the console.
 
 ## 0. Prepare before connecting the console
@@ -15,13 +17,13 @@ This is an application relay, not a general Internet proxy for the console.
   advertises a wider firmware range.
 - Have HDMI, a controller USB cable, and preferably Ethernet ready. Use the
   appropriate stand/feet and leave ventilation unobstructed.
-- Have router administration access and the Opti3/Mac available. The exact
+- Have router administration access and the Build Host/Mac available. The exact
   firewall menus depend on the router; the policy below is router-independent.
 - Keep the console unplugged from Ethernet and do not give it Wi-Fi credentials
   until its Internet block is installed.
 - Keep discs and USB firmware-update media out during initial setup. Do not
   factory-reset or reinstall system software as an onboarding shortcut.
-- Download homebrew files on the Mac/Opti3, with their source URLs, versions and
+- Download homebrew files on the Mac/Build Host, with their source URLs, versions and
   checksums. The console does not need Internet access to download MuseStation's
   bundled models.
 
@@ -73,17 +75,17 @@ USB or recovery prompt that asks to update the system.
 Prefer a reserved address plus a device Internet-block rule, or a dedicated
 console VLAN/SSID with no Internet route permitted. Apply the policy before
 connecting the PS5. A dedicated network should still permit the required paths
-to Opti3 and the deployment machine.
+to Build Host and the deployment machine.
 
 | Traffic | Required policy |
 |---|---|
-| PS5 to Opti3's console API | Allow TCP 8860 on the private LAN |
+| PS5 to Build Host's console API | Allow TCP 8860 on the private LAN |
 | PS5 to local network services | Allow DHCP and, if needed, the local resolver |
-| Mac/Opti3 to the PS5 loader | Allow TCP 9021 on the private LAN once the loader is running |
+| Mac/Build Host to the PS5 loader | Allow TCP 9021 on the private LAN once the loader is running |
 | Operator to console file transfer | Allow only the chosen payload's actual ports while needed |
 | PS5 to Internet destinations | Deny all protocols, IPv4 **and** IPv6 |
 | Internet to PS5 | No forwarding, DMZ assignment or UPnP-created mappings |
-| Opti3 to Muse/Internet | Keep the server's normal permitted connectivity |
+| Build Host to Muse/Internet | Keep the server's normal permitted connectivity |
 | ShadowMount API | Keep console-local, normally `127.0.0.1:10101` |
 
 For a rules-based firewall, place the console restriction ahead of a general
@@ -101,13 +103,13 @@ Important details:
 - If using a dedicated console network, either deny its IPv6 Internet traffic
   too or disable IPv6 on that network. Do not change the whole household's
   configuration unnecessarily.
-- Avoid a guest network that isolates the PS5 from Opti3. A router's "pause"
+- Avoid a guest network that isolates the PS5 from Build Host. A router's "pause"
   button is useful only if it preserves LAN access and covers both IP families.
 - DNS blocklists can supplement this setup, but are not the primary control:
   filtering selected names is different from denying all routed Internet traffic.
   No unverified public "jailbreak DNS" address is required by this guide.
 - Do not add a broad forward proxy, VPN exit or other Internet bypass through
-  Opti3. Its MuseStation relay only needs the project API.
+  Build Host. Its MuseStation relay only needs the project API.
 
 Keep the PS5 physically offline if the router cannot enforce this policy yet.
 
@@ -125,10 +127,10 @@ Expected results:
   "fix" that expected failure.
 - Router counters/logs show the console's Internet attempts being denied,
   including IPv6 if present.
-- On the Mac/Opti3 LAN, `http://192.168.5.54:8860/health` responds. This proves
+- On the Mac/Build Host LAN, `http://192.0.2.20:8860/health` responds. This proves
   server reachability from that machine, not yet from the PS5.
 - After MuseStation launches, an authenticated request reaching the relay
-  proves the PS5-to-Opti3 path as well.
+  proves the PS5-to-Build Host path as well.
 
 Set the console's date/time and time zone manually while offline. A wrong clock
 can break HTTPS certificate validation; do not disable certificate checking or
@@ -185,18 +187,18 @@ download as evidence of compatibility.
 
 ## 6. Run the independent loader smoke test
 
-With the verified loader active, use the existing toolchain on **Opti3**. No Mac
-Docker setup is needed. In an SSH session on Opti3:
+With the verified loader active, use the existing toolchain on **Build Host**. No Mac
+Docker setup is needed. In an SSH session on Build Host:
 
 ```sh
-cd /home/opti3/services/ps5-muse
+cd /srv/ps5-muse
 read -r -p "PS5 LAN IP: " PS5_HOST
 export PS5_HOST
 bash scripts/deploy-hello.sh
 ```
 
 The expected on-screen notification is **Muse: hello from your PS5**. The script
-saves returning output to `logs/hello-console.log` on Opti3. Some loaders do not
+saves returning output to `logs/hello-console.log` on Build Host. Some loaders do not
 return stdout, so an empty log is not by itself a failed console test.
 
 Stop and diagnose if the notification does not appear. Sending bytes or opening
@@ -218,7 +220,7 @@ SHA-256: 93e77e1f80fe508d45009fa22c54f85bd4f10bf15cd707d7295e75670dee6be6
 On the Mac:
 
 ```sh
-cd /Users/mqureshi/work/ps5-muse/dist/pkg-v6
+cd $HOME/work/ps5-muse/dist/pkg-v6
 shasum -a 256 -c IV0000-PPSA99576_00-MUSEGADGET000001.pkg.sha256
 ```
 
@@ -247,8 +249,8 @@ Choose **Hybrid with Muse**, then configure the relay:
 | Setup field | This owner's value |
 |---|---|
 | Console IP | The PS5's actual reserved LAN IP |
-| Relay origin | `http://192.168.5.54:8860` |
-| Console key | The private 64-character console key provisioned on Opti3 |
+| Relay origin | `http://192.0.2.20:8860` |
+| Console key | The private 64-character console key provisioned on Build Host |
 | ShadowMount API on this console | Normally `http://127.0.0.1:10101` |
 | PS5LM fallback | Leave blank initially |
 | Speech fallback | Leave blank initially |
@@ -262,10 +264,10 @@ history. The operator can provision a private config using
 relay credentials merely to configure the console.
 
 The relay uses a private numeric HTTP origin. The Muse website is not the relay
-URL. Loopback in the ShadowMount field refers to the PS5 itself, not Opti3.
+URL. Loopback in the ShadowMount field refers to the PS5 itself, not Build Host.
 Use the controller keyboard with D-pad/X and R1 to continue.
 
-**A real Muse connection is still required.** The Opti3 relay is deployed, but
+**A real Muse connection is still required.** The Build Host relay is deployed, but
 Muse account pairing and the real provider connector are not complete. The
 exchange transport exists; it does not generate plans by itself. Connect Muse
 using [MUSE-EXCHANGE.md](MUSE-EXCHANGE.md) before expecting a Hybrid build.
@@ -285,7 +287,7 @@ There is no working QR/device-code login screen in this candidate.
    complete installation. Launch should follow full completion, not merely
    "playable" status.
 5. Verify the generated app's actual behavior and controls, then reopen
-   MuseStation so its installer records can reach Opti3.
+   MuseStation so its installer records can reach Build Host.
 
 If an install outcome is uncertain, inspect its existing job/logs before creating
 another. Automatic console recovery of an already-approved job is not implemented.
@@ -334,7 +336,7 @@ Local lab logs stay private and do not automatically upload when switching modes
 Retrieving them for outside diagnosis needs an explicit owner-authorized export
 or file-retrieval step.
 
-Back up the private console data/config and Opti3's relay data, exchange and
+Back up the private console data/config and Build Host's relay data, exchange and
 title ledger using the [relay guide](RELAY-DEPLOY.md). Keep credentials out of
 public bug reports. Do not delete databases or uninstall existing titles to
 resolve an allocation failure without diagnosis.

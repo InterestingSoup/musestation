@@ -15,14 +15,14 @@ worker self-disable; the isolated services are stopped and the normal relay is
 unchanged. Per-run UUIDs were not supplied. Actual runtime restart, timeout
 termination and simultaneous lock acquisition remain unverified.
 
-The Opti3 relay and compiler worker already run continuously. A relay poller can
+The Build Host relay and compiler worker already run continuously. A relay poller can
 detect work, but it also needs a supported way to invoke Muse with the connector
-tools available. A script waiting on Opti3 cannot create that capability by itself.
+tools available. A script waiting on Build Host cannot create that capability by itself.
 
 ## Owner's scheduler configuration
 
 The owner relayed the following Muse-side setup report on October 19. These
-runtime details have not been independently inspected from Opti3:
+runtime details have not been independently inspected from Build Host:
 
 | Setting | Reported configuration |
 |---|---|
@@ -66,7 +66,7 @@ the API; this fixture value does not establish hardware execution.
 | Check | Independently observed result |
 |---|---|
 | Submission | Private `POST /voice` returned HTTP 200; request `pd92ee4afa6f24fc09a6719b1e132a6b9`. The exact body and client ID were saved before POST. |
-| Provider visibility | Authenticated public outbox returned the same request at normal sequence **2**, checked from Opti3 and the development Mac. |
+| Provider visibility | Authenticated public outbox returned the same request at normal sequence **2**, checked from Build Host and the development Mac. |
 | Initial state | Private plan reads returned HTTP 202 `planning`, including the check at `06:34:55Z`. |
 | Response | Private plan read returned HTTP 200 at `06:35:33.971Z`, 159.709 seconds after submission. Stored state was `ready`. No follow-up message was sent to Muse. |
 | Plan contents | Fullscreen color swatch; blue initially; Cross cycles blue/green/orange, Square resets blue, Circle exits. It explicitly remained plan-only. |
@@ -81,9 +81,9 @@ that correlation. No source, compilation, installation or hardware execution
 occurred.
 
 Detailed input, baseline, outbox, submission and completion evidence is retained
-privately under `runtime/handoff/unattended-canary-*.json` on Opti3 and the
+privately under `runtime/handoff/unattended-canary-*.json` on Build Host and the
 development machine. Muse reports its accepted receipt and persisted checkpoint
-**2**; its private files have not been independently read from Opti3. Do not rewind
+**2**; its private files have not been independently read from Build Host. Do not rewind
 it to the setup checkpoint.
 
 ## Muse-reported run and recovery checks

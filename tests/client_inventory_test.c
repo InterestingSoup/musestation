@@ -11,7 +11,7 @@ int main(int argc,char **argv){
     snprintf(cfg.server_url,sizeof cfg.server_url,"http://127.0.0.1:%s",argv[1]);
     strcpy(cfg.shadowmount_url,cfg.server_url);cfg.timeout_ms=1000;
     if(!strcmp(argv[2],"local"))strcpy(cfg.build_mode,"local");
-    if(!strcmp(argv[2],"remote"))strcpy(cfg.shadowmount_url,"http://192.168.5.22:10101");
+    if(!strcmp(argv[2],"remote"))strcpy(cfg.shadowmount_url,"http://192.168.1.40:10101");
     struct muse_client c;muse_client_init(&c,&cfg);char job[129];
     int rc=muse_client_approve(&c,"p1","r1",job);
     if(!strcmp(argv[2],"ok")){if(rc)fprintf(stderr,"inventory: %s\n",c.error);assert(!rc&&!strcmp(job,"j1"));

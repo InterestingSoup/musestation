@@ -4,9 +4,9 @@ Build output and log paths below refer to the developer’s retained verificatio
 files. They are not downloads in this Git checkout; public binary release assets
 have not been uploaded.
 
-This is the frozen report for 01.002.000. The newer Hybrid/Opti3 relay candidate is recorded in [BUILD-REPORT-RELAY.md](BUILD-REPORT-RELAY.md).
+This is the frozen report for 01.002.000. The newer Hybrid/Build Host relay candidate is recorded in [BUILD-REPORT-RELAY.md](BUILD-REPORT-RELAY.md).
 
-MuseStation **01.002.000** builds in Docker on Opti3. The native title links GPU
+MuseStation **01.002.000** builds in Docker on Build Host. The native title links GPU
 inference, local voice, the offline Lua builder/player and the generated-package
 installer. Host execution tests passed as described below. **No PS5 installation,
 GPU execution, microphone, audio-output, performance, background-lifecycle or
@@ -141,7 +141,7 @@ The old 0.8B model repeatedly failed real Lua generation. The bundled 1.5B coder
 produced a counter in 47.091 seconds (214 tokens) and repaired an injected syntax
 fault from the real parser diagnostic in 58.900 seconds. The full boundary/
 generation/repair check took 180.818 seconds, peak RSS 1,484,304 KiB under a
-network-disabled, one-CPU, 3 GiB Docker limit. These are Opti3 CPU figures.
+network-disabled, one-CPU, 3 GiB Docker limit. These are Build Host CPU figures.
 
 The first counter passed syntax/control checks but rendered white text on white.
 Screenshots caught that failure. Four subsequent model repairs still failed;

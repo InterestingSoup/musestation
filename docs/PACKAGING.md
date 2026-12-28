@@ -37,9 +37,9 @@ The upstream license-free builder wraps raw `eboot.bin`, `.elf`, `.prx`, and `.s
 
 Symlinks and `.git` directories are rejected to keep unrelated host files out of the title. Runtime credentials and machine-specific configuration belong in the console's writable configuration path, not the package.
 
-## Build on Opti3
+## Build on Build Host
 
-Run in `/home/opti3/services/ps5-muse` after staging the native title. These commands use disposable Docker containers and do not deploy a persistent service:
+Run in `/srv/ps5-muse` after staging the native title. These commands use disposable Docker containers and do not deploy a persistent service:
 
 ```sh
 MUSE_PACKAGE_IMAGE=muse-package:station bash scripts/package-image.sh
@@ -47,7 +47,7 @@ MUSE_PACKAGE_IMAGE=muse-package:station MUSE_PACKAGE_MEMORY=5g \
   bash scripts/package.sh build/native/title/PPSA99576 dist/pkg-v3
 ```
 
-`package-image.sh` verifies the clean upstream checkout at the pinned revision before building the .NET CLI image. Packaging mounts the source read-only, disables container networking, uses the invoking user's UID/GID, and defaults to two CPUs and 4 GiB memory. `MUSE_PACKAGE_IMAGE` overrides the image name. Large bundled models may need a deliberately increased `MUSE_PACKAGE_MEMORY`; coordinate this with other builds on Opti3. The earlier CPU title passed with a 4 GiB cap. MuseStation uses a 5 GiB cap with patches 0007 and 0008 removing redundant image allocations; final full-bundle evidence is recorded in the build report. The wrapper sets the managed heap ceiling to 90% of that cap (`DOTNET_GCHeapHardLimitPercent=5A`, hexadecimal as required by [.NET environment configuration](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector#heap-hard-limit-percent)); `MUSE_PACKAGE_HEAP_PERCENT_HEX` can override it.
+`package-image.sh` verifies the clean upstream checkout at the pinned revision before building the .NET CLI image. Packaging mounts the source read-only, disables container networking, uses the invoking user's UID/GID, and defaults to two CPUs and 4 GiB memory. `MUSE_PACKAGE_IMAGE` overrides the image name. Large bundled models may need a deliberately increased `MUSE_PACKAGE_MEMORY`; coordinate this with other builds on Build Host. The earlier CPU title passed with a 4 GiB cap. MuseStation uses a 5 GiB cap with patches 0007 and 0008 removing redundant image allocations; final full-bundle evidence is recorded in the build report. The wrapper sets the managed heap ceiling to 90% of that cap (`DOTNET_GCHeapHardLimitPercent=5A`, hexadecimal as required by [.NET environment configuration](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector#heap-hard-limit-percent)); `MUSE_PACKAGE_HEAP_PERCENT_HEX` can override it.
 
 For standalone checks with the compiled image:
 
@@ -78,7 +78,7 @@ digest layout and the debug-console target. `WillRunOnDebugConsole` is a static
 format classification; installation and execution have not been tested on a
 console. See BUILD-REPORT.md for the upgraded native link and host runtime tests.
 
-The .NET CLI was compiled in Docker on Opti3 on 2026-10-19. See `packaging/package-image-build.log` and `packaging/package-version.json` (.NET 10.0.13; opaque rights resource absent). `scripts/package-checks.sh` passed negative integration checks against the real SDK hello-world payload: a payload cannot pass as a native `eboot.bin`, and a title containing a symlink is rejected before traversal. Results are in `packaging/package-negative-checks.log`. The linked upstream code emits warnings; the Muse CLI compiles with warnings treated as errors.
+The .NET CLI was compiled in Docker on Build Host on 2026-10-19. See `packaging/package-image-build.log` and `packaging/package-version.json` (.NET 10.0.13; opaque rights resource absent). `scripts/package-checks.sh` passed negative integration checks against the real SDK hello-world payload: a payload cannot pass as a native `eboot.bin`, and a title containing a symlink is rejected before traversal. Results are in `packaging/package-negative-checks.log`. The linked upstream code emits warnings; the Muse CLI compiles with warnings treated as errors.
 
 A build is published into its requested output directory only after all of these checks pass:
 
@@ -210,7 +210,7 @@ script repeats ProsperoStore's archive rules (one app root named `PPSA99576`,
 clean relative paths, no duplicates or encryption, 100,000 entries, 512-byte
 paths, 2 GiB `kArtifactLimit`) and compares every unpacked SHA-256 with the
 staged source. On 2026-10-31 ProsperoStore commit `22d5a44`'s own
-`inspect_archive` and `extract_archive`, compiled on Opti3, accepted the
+`inspect_archive` and `extract_archive`, compiled on Build Host, accepted the
 archive and unpacked all 442 files identically at `0777`.
 
 `scripts/catalog-build.py` writes an unsigned custom catalog (store API v1,

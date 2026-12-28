@@ -1,6 +1,6 @@
 # MuseStation account connections
 
-Current decision: use the [Opti3 exchange](MUSE-EXCHANGE.md), without SDK/BLE enrollment. The account flows below are retained research for future direct integrations.
+Current decision: use the [Build Host exchange](MUSE-EXCHANGE.md), without SDK/BLE enrollment. The account flows below are retained research for future direct integrations.
 
 ## Muse first — current decision, 2026-10-19
 
@@ -19,10 +19,10 @@ The source implements BLE GATT with BlueZ, community provisioning, cloud token
 refresh and WSS/Noise sessions. The SDK's standard executor can run shell commands
 and read/write files as its service account. MuseStation's companion prototype
 must advertise only its explicit commands and reject everything else. Do not run
-the stock installer on Opti3 or expose a general command executor as part of this
+the stock installer on Build Host or expose a general command executor as part of this
 integration. No account sign-in, token read or device enrollment was performed.
 
-Opti3 currently exposes no Bluetooth adapter (`/sys/class/bluetooth` absent during
+Build Host currently exposes no Bluetooth adapter (`/sys/class/bluetooth` absent during
 the read-only check). Real provisioning therefore needs a supported adapter/driver
 or another supported BLE Linux host. We found no proven PS5 BLE advertising/GATT
 peripheral implementation in the inspected public SDKs. Generic FreeBSD Bluetooth
@@ -76,7 +76,7 @@ Do not invent a device endpoint or substitute a PS5 LAN callback.
 [SIWC sign-in](https://developers.openai.com/siwc/token-sharing-open-source/sign-in).
 
 A phone scanning an authorization URL sees **its own** loopback address, not the
-PS5 or Opti3. An owner-controlled VM can use the documented local sign-in and secure
+PS5 or Build Host. An owner-controlled VM can use the documented local sign-in and secure
 credential-transfer workflow, preserving the VM's host identifier. Paid/remotely
 hosted offerings require the stated interest/onboarding process; obtain the right
 integration approval before turning this into a public broker.

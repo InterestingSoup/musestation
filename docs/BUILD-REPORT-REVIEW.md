@@ -1,11 +1,13 @@
 # MuseStation 01.004.000 — Muse exchange review
 
+> Replace example address `192.0.2.20` with your private relay address.
+
 Build output and log paths below refer to the developer’s retained verification
 files. They are not downloads in this Git checkout; public binary release assets
 have not been uploaded.
 
 This candidate addresses Muse's five-item review. All execution evidence is from
-Docker on Opti3 or host fixtures. No PS5 installation, GPU, microphone, inference
+Docker on Build Host or host fixtures. No PS5 installation, GPU, microphone, inference
 or launch verification is claimed. The real Muse connector remains unconnected.
 
 ## Changes
@@ -42,7 +44,7 @@ The [public README](../README.md), [deployment guide](RELAY-DEPLOY.md) and
 ## Native compile
 
 The full Vulkan/OpenGL/voice native title and installer helper compiled in Docker
-on Opti3. Build log (`logs/native-review-v5.log`); no compiler warnings or errors
+on Build Host. Build log (`logs/native-review-v5.log`); no compiler warnings or errors
 were reported. Intermediates are preserved in `dist/native-v5`:
 
 - `eboot.bin`: 87,885,444 bytes, SHA-256
@@ -102,7 +104,7 @@ The recovered event reports an unclean session, not a crash cause or backtrace.
 
 The tested relay image is
 `sha256:7c9280fd0ec02566cee18b885de886a47ee2698b5cb8f6558a57253ffc2cf33d`.
-It is deployed at `http://192.168.5.54:8860`; provider publication remains
+It is deployed at `http://192.0.2.20:8860`; provider publication remains
 `127.0.0.1:8861`. A private stopped-service database backup preceded migration.
 The worker heartbeat and user-approved Homepage labels are present. Production
 contains zero requests, jobs and log uploads; fixtures ran in separate storage.

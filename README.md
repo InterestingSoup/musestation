@@ -173,7 +173,7 @@ connects Muse to the exchange folder or provider API.
 For a Muse workspace with outbound HTTPS, use the
 [provider connection test](docs/MUSE-CONNECT.md); a shared drive is not required.
 
-**“Opti3” in the current interface is the development server's name**, not special
+**“Build Host” in the current interface is the development server's name**, not special
 hardware or a public server you can use. Its addresses and directories in the
 technical examples must be replaced with your own. Provider credentials stay on
 the server. Give MuseStation the separate **console key** created by the relay
@@ -303,8 +303,8 @@ scripts, documentation and public website** all live here.
 | [`companion/`](companion/) | Separate status-only Muse SDK experiment; not the live relay's connector |
 | [`site/`](site/) | Landing page, published separately by GitHub Pages |
 
-GitHub holds the shared source. The development Mac and Opti3 are checkouts of
-this same repository; **Opti3 runs Docker and keeps deployment state locally**.
+GitHub holds the shared source. The development Mac and Build Host are checkouts of
+this same repository; **Build Host runs Docker and keeps deployment state locally**.
 A push updates source control; it does not automatically redeploy the relay.
 GitHub Pages publishes only `site/` and cannot run the Docker services.
 See [repository and deployment layout](docs/REPOSITORY.md).
@@ -344,7 +344,7 @@ bash scripts/build.sh
 This fetches the pinned public payload SDK, builds its Docker image, compiles the
 hello-world and microphone probe payloads, and runs the approval-gate host test.
 It does not build the full model-bundled title or start the relay. Continue with
-[native title compilation](docs/NATIVE-APP.md#rebuild-on-opti3), then
+[native title compilation](docs/NATIVE-APP.md#rebuild-on-the-build-host), then
 [relay deployment](docs/RELAY-DEPLOY.md) for those steps. Source bootstrap scripts
 require Git, Bash and Python 3.11+; all C/C++ compilation runs in Docker.
 

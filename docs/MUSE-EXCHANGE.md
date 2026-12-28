@@ -1,10 +1,12 @@
-# Muse → Opti3 → MuseStation
+# Muse → Build Host → MuseStation
 
-Current contract, 2026-10-19. Muse develops the app; Opti3 saves and compiles the
+> Replace example address `192.0.2.20` with your private relay address.
+
+Current contract, 2026-10-19. Muse develops the app; Build Host saves and compiles the
 approved job. MuseStation downloads the package and performs installation locally.
 The inventory gate below is implemented in 01.005.000; see
 [the release report](BUILD-REPORT-INVENTORY.md) for compile and package evidence.
-Opti3 is not enrolled as a Muse gadget. The SDK/Bluetooth companion under
+Build Host is not enrolled as a Muse gadget. The SDK/Bluetooth companion under
 `companion/` is retained research and is not required or deployed for this route.
 
 The implemented transport can receive files from a future shared-storage connector
@@ -21,7 +23,7 @@ Provider access can return a plan/source and read results; it cannot approve a p
 ```mermaid
 sequenceDiagram
     participant PS5 as MuseStation
-    participant Relay as Opti3 relay
+    participant Relay as Build Host relay
     participant Muse
     participant Worker as Docker compiler
     PS5->>Relay: Locally transcribed or typed request
@@ -43,7 +45,7 @@ sequenceDiagram
 ## Console API
 
 The console URL is configured at installation, for example
-`http://192.168.5.54:8860`. No IP or credentials are compiled into the title.
+`http://192.0.2.20:8860`. No IP or credentials are compiled into the title.
 Every console request except `GET /health` and `GET /` requires
 `Authorization: Bearer <console-key>`. The operator provisions a separate random
 64-hex console key in a private file and the console's install-time configuration.
@@ -97,7 +99,7 @@ The client reads ShadowMountPlus immediately before sending an approval. Configu
 `shadowmount_url` in setup; its default is `http://127.0.0.1:10101`. Only loopback
 or the console's exact configured LAN IP is accepted. These requests carry no
 relay or provider bearer credential. There is no reason to publish the console's
-ShadowMount API through Opti3.
+ShadowMount API through Build Host.
 
 The client first sends `POST /api/v1/version` with `{}` and requires HTTP 200,
 `status:0`, `api_version:1`, and both `list_games` and `installed_pkg_games`
@@ -135,7 +137,7 @@ reports an unclean exit, not an inferred crash cause. Local lab logs stay local.
 
 ## Folder connector
 
-The deployment sets `MUSE_EXCHANGE_DIR` to a local directory on Opti3. A later
+The deployment sets `MUSE_EXCHANGE_DIR` to a local directory on Build Host. A later
 connector may synchronize its inbound/outbound files. Never share the private
 `data/`, worker socket, token file, or full project directory with Muse.
 
@@ -191,7 +193,7 @@ compile fixture and starting point, not an app produced by Muse.
 ## Authenticated provider transport
 
 The same exchange is exposed on a separate listener, port 8861. Its host binding
-defaults to loopback. The owner's Opti3 deployment explicitly selects its private
+defaults to loopback. The owner's Build Host deployment explicitly selects its private
 LAN address so the named Cloudflare tunnel can reach it. Remote Muse requests use
 that [HTTPS provider hostname](MUSE-CONNECT.md#named-cloudflare-route), with the
 optional test tunnel retained as an alternative. The bearer token is read from a mode-0600
@@ -239,7 +241,7 @@ resolved to immutable IDs; the worker never pulls a provider-selected image.
 Compilation has a 15-minute limit and packaging a 5-minute limit. Output packages
 are capped at 128 MiB by this recipe even though the console client accepts up to
 1 GiB. The package is read back completely and its assigned identity/hash checked.
-Generated native code is compiled, never executed on Opti3.
+Generated native code is compiled, never executed on Build Host.
 
 An interrupted in-progress attempt becomes an explicit error after worker restart;
 it is not silently rebuilt. Plans, approvals, queued jobs, results and logs live

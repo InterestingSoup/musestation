@@ -38,8 +38,8 @@ int main(int argc,char **argv){
     snprintf(cfg.log_dir,sizeof(cfg.log_dir),"%s/logs",argv[2]);snprintf(cfg.artifact_dir,sizeof(cfg.artifact_dir),"%s/artifacts",argv[2]);snprintf(cfg.model_dir,sizeof(cfg.model_dir),"%s/models",argv[2]);strcpy(cfg.audio_in_module,"/system/common/lib/libSceAudioIn.sprx");strcpy(cfg.etahen_status,"owner-reported test version");cfg.timeout_ms=1000;cfg.loader_port=(unsigned short)atoi(argv[3]);
     char error[256],config_path[1024];snprintf(config_path,sizeof(config_path),"%s/config.json",argv[2]);assert(!muse_config_validate(&cfg,error,sizeof(error)));assert(!muse_config_save(config_path,&cfg,error,sizeof(error)));
     struct muse_config loaded;assert(!muse_config_load(config_path,&loaded,error,sizeof(error)));assert(!strcmp(loaded.etahen_status,cfg.etahen_status));assert(!strcmp(loaded.server_url,cfg.server_url));assert(!strcmp(loaded.relay_token,cfg.relay_token));assert(!strcmp(loaded.shadowmount_url,cfg.shadowmount_url));
-    assert(muse_config_console_origin(&cfg,"http://127.0.0.2:10101"));assert(!muse_config_console_origin(&cfg,"http://192.168.5.22:10101"));
-    const char *private_origins[]={"http://10.0.0.1","http://172.16.1.1:80/","http://192.168.5.54","http://127.0.0.1","http://169.254.1.1","http://[::1]","http://[fd00::1]","http://[fe80::1]","http://localhost"};
+    assert(muse_config_console_origin(&cfg,"http://127.0.0.2:10101"));assert(!muse_config_console_origin(&cfg,"http://192.168.1.40:10101"));
+    const char *private_origins[]={"http://10.0.0.1","http://172.16.1.1:80/","http://192.168.1.20","http://127.0.0.1","http://169.254.1.1","http://[::1]","http://[fd00::1]","http://[fe80::1]","http://localhost"};
     for(unsigned i=0;i<sizeof private_origins/sizeof *private_origins;i++)assert(muse_config_private_origin(private_origins[i]));
     const char *public_origins[]={"http://8.8.8.8","http://100.64.0.1","http://172.15.0.1","http://172.32.0.1","http://[2001:4860:4860::8888]","http://[::ffff:127.0.0.1]","http://0.0.0.0"};
     for(unsigned i=0;i<sizeof public_origins/sizeof *public_origins;i++)assert(!muse_config_private_origin(public_origins[i]));

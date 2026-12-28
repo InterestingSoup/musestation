@@ -1,6 +1,6 @@
 # Upgrade build report — 2026-10-19
 
-Built in Docker on Opti3 and retrieved to the Mac workspace. The upgraded native
+Built in Docker on Build Host and retrieved to the Mac workspace. The upgraded native
 application, real Vulkan driver/inference libraries, neural speech wrapper and
 installer payload compile. No console installation, GPU execution, microphone,
 audio playback, performance or firmware compatibility test is claimed.

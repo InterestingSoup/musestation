@@ -203,7 +203,7 @@ class Handler(BaseHTTPRequestHandler):
                     "shadowmount_url": "http://127.0.0.1:10101",
                 })
             if method == "GET" and path.path == "/setup":
-                host = self.headers.get("Host") or "192.168.5.54:8860"
+                host = self.headers.get("Host") or "127.0.0.1:8860"
                 relay_url = f"http://{host}"
                 token = app.console_token.decode("ascii")
                 html = f"""<!DOCTYPE html>
@@ -272,7 +272,7 @@ document.getElementById('f').onsubmit=async e=>{{
                     app.pending_setup_config = config
                 return self.reply(200, {"ok": True})
             if method == "GET" and path.path == "/phone":
-                host = self.headers.get("Host") or "192.168.5.54:8860"
+                host = self.headers.get("Host") or "127.0.0.1:8860"
                 html = f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

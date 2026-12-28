@@ -59,7 +59,7 @@ Bluetooth or host D-Bus mount. They use the SDK's actual Noise implementation
 and its in-memory VM fixture, verify the registered allowlist and rejected
 commands, and run the complete upstream Linux test suite.
 
-Verified on Opti3 in disposable Docker on 2026-10-19: **25 companion tests and
+Verified on Build Host in disposable Docker on 2026-10-19: **25 companion tests and
 218 upstream tests passed**, using `--network none --memory=1g --cpus=1` and the
 image's non-root user. The smoke-status response reported no saved pairing,
 no live connection check, no PS5 connection and no Bluetooth adapters. Logs are
@@ -68,7 +68,7 @@ This verifies the protocol fixtures and wrapper, not a real Muse account session
 
 ## Running on a BLE-capable Linux host
 
-No installer or persistent service has been deployed. Opti3's read-only check
+No installer or persistent service has been deployed. Build Host's read-only check
 on 2026-10-19 found no `/sys/class/bluetooth` and no exposed HCI adapter. Actual
 pairing is blocked there until a BLE-capable host/adapter and BlueZ are available.
 The PS5 SDK has no verified BLE GATT peripheral API in the inspected sources;

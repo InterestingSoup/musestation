@@ -849,7 +849,7 @@ class Store:
             recent = db.execute("SELECT 1 FROM notices WHERE target=? AND origin='relay' AND created>?",
                                 (id, time.time() - 3600)).fetchone()
             if not recent:
-                self.add_notice(id, "warning", f"The build server on opti3 has a problem ({detail}). Your approved "
+                self.add_notice(id, "warning", f"The build server has a problem ({detail}). Your approved "
                                 "code is safe and will build automatically once it is fixed; nothing for you or "
                                 "Muse to redo.", db=db)
         work = self.path / "work"

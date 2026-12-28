@@ -1,13 +1,15 @@
 # Connect Muse to the provider API
 
+> Replace example address `192.0.2.20` with your private relay address.
+
 Muse needs outbound HTTPS and a private credential store. No shared drive is
-required for this transport: Opti3 retains requests, plans, source and results.
+required for this transport: Build Host retains requests, plans, source and results.
 The same messages can also use the folder protocol in [MUSE-EXCHANGE.md](MUSE-EXCHANGE.md).
 
 ## Named Cloudflare route
 
 The owner's configured hostname is `musestation-api.interestingsoup.com`, with
-an HTTP origin at `192.168.5.54:8861` on Opti3. This is the provider API, not the
+an HTTP origin at `192.0.2.20:8861` on Build Host. This is the provider API, not the
 landing page or the console API.
 
 For a tunnel running in a separate Docker bridge network, its `127.0.0.1` is
@@ -30,7 +32,7 @@ docker compose --env-file .env.relay --profile relay up -d --no-deps relay
 ```
 
 The checked-in default stays `127.0.0.1`; the operator must explicitly select a
-private interface. On this Opti3 deployment, the selected bind is `192.168.5.54`.
+private interface. On this Build Host deployment, the selected bind is `192.0.2.20`.
 Do not use `0.0.0.0` or create a router port-forward. The provider key is required
 on the private LAN as well as through the tunnel. HTTP on the origin/LAN segment
 is not encrypted; Muse uses the public HTTPS hostname.
@@ -240,7 +242,7 @@ using `User-Agent: MuseStationConnector/1.0`:
 | JSON plan submission for a nonexistent request ID | 404; no plan/job created |
 
 The only effective Compose configuration change was the provider's host binding
-from `127.0.0.1` to `192.168.5.54`. The relay was recreated, the builder was left
+from `127.0.0.1` to `192.0.2.20`. The relay was recreated, the builder was left
 running, and the temporary tunnel was removed. A request from the existing
 personal tunnel's network namespace also reached the origin and returned the
 expected 401 without a key. The private connection file now contains the named

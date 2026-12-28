@@ -29,7 +29,7 @@ explicitly configured.
 
 The Muse connection screen configures the Docker job relay. X or Square opens
 LAN setup; this does not connect an account. No BLE enrollment or Muse SDK token
-is required for this exchange route. “Opti3” in the interface is the development
+is required for this exchange route. “Build Host” in the interface is the development
 server's name; use your own relay's address. Other providers remain unavailable.
 See [Hybrid-first behavior](HYBRID-FIRST.md) and the [Muse exchange](MUSE-EXCHANGE.md).
 
@@ -210,9 +210,9 @@ fails explicitly, with optional path overrides for unusual loader environments.
 The helper journal survives Muse's launch handoff and is recovered automatically
 on reopen or periodic retry.
 
-## Rebuild on Opti3
+## Rebuild on the build host
 
-From /home/opti3/services/ps5-muse, use the following sequence for a Git developer
+From /srv/ps5-muse, use the following sequence for a Git developer
 checkout. For an extracted corresponding-source archive, replace the
 `bash scripts/build.sh` line with:
 

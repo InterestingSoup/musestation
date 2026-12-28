@@ -1,4 +1,6 @@
-# Opti3 relay deployment
+# Build Host relay deployment
+
+> Replace example address `192.0.2.20` with your private relay address.
 
 Compose lives at the repository root. The API service receives no Docker socket;
 the separate compiler worker receives it and launches only the fixed native recipe.
@@ -7,11 +9,11 @@ private data directory or modify its code through the provider exchange.
 
 The application, this stack and the website now share
 [`InterestingSoup/musestation`](https://github.com/InterestingSoup/musestation).
-Clone that repository on your Docker host; the existing Opti3 deployment keeps
+Clone that repository on your Docker host; the existing Build Host deployment keeps
 its directory name `ps5-muse`. A Git push does not restart or update running
 containers. See [repository layout and update procedure](REPOSITORY.md).
 
-Current Opti3 deployment: relay healthy, worker heartbeat present, and Homepage
+Current Build Host deployment: relay healthy, worker heartbeat present, and Homepage
 entry discovered. Evidence is in [BUILD-REPORT-INVENTORY.md](BUILD-REPORT-INVENTORY.md).
 The live data directory is `runtime/data`, exchange is `runtime/exchange`, and
 trusted kit is `runtime/native-kit-v1` under the project root. A host-simulated
@@ -27,7 +29,7 @@ release report and deployment record for exact build and service evidence.
 
 ## Build and configure
 
-Run on Opti3 from `/home/opti3/services/ps5-muse`. First build the pinned toolchain,
+Run on Build Host from `/srv/ps5-muse`. First build the pinned toolchain,
 GPU/native and packager images using the existing build instructions. Prepare a
 fresh immutable kit (the command refuses to replace one):
 
@@ -53,9 +55,9 @@ docker compose --env-file .env.relay --profile relay up -d relay builder
 docker compose --env-file .env.relay --profile relay ps
 ```
 
-Both host bindings default to loopback. On the owner's Opti3 deployment the
-console listener uses `192.168.5.54:8860`, and the provider now uses
-`192.168.5.54:8861` so the existing bridge-network Cloudflare tunnel can reach it.
+Both host bindings default to loopback. On the owner's Build Host deployment the
+console listener uses `192.0.2.20:8860`, and the provider now uses
+`192.0.2.20:8861` so the existing bridge-network Cloudflare tunnel can reach it.
 The named HTTPS route forwards only to the provider listener; see
 [connection setup](MUSE-CONNECT.md). It does not publish the console API.
 The optional `provider-test` profile remains available for a temporary HTTPS
@@ -96,7 +98,7 @@ listener, complete title inventory or firmware support.
 
 Homepage labels use the user-approved group **Personal**, name **MuseStation**,
 description **PS5 build server and job relay**, icon **mdi-sony-playstation**,
-link `http://192.168.5.54:8860`, monitor `http://192.168.5.54:8860/health`.
+link `http://192.0.2.20:8860`, monitor `http://192.0.2.20:8860/health`.
 Homepage configuration files are not edited by this project.
 
 ## Verification and service operation
@@ -106,7 +108,7 @@ verification fields remain false. The current `/` page is operational JSON rathe
 than a user dashboard. The console UI remains the place to submit/review requests.
 
 ```sh
-curl --fail http://192.168.5.54:8860/health
+curl --fail http://192.0.2.20:8860/health
 docker compose --env-file .env.relay --profile relay logs --tail=60 relay builder
 ```
 

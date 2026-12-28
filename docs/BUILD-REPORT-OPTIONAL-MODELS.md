@@ -1,6 +1,6 @@
 # MuseStation 01.006.000 — speech included, coding model optional
 
-Verified on 2026-10-20 using Docker on Opti3. This is a hardware-test candidate;
+Verified on 2026-10-20 using Docker on Build Host. This is a hardware-test candidate;
 no PS5 execution, internet download, microphone, speech or GPU performance is
 claimed. Binary release assets have not been uploaded publicly.
 

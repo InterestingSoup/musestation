@@ -357,7 +357,7 @@ int main() {
     view.screen = muse::Screen::planning;
     view.plan.clear(); plan_read = false;
     if (plan.transcript[0]) view.transcript = plan.transcript;
-    view.detail = "Muse is preparing your plan through the Opti3 relay.";
+    view.detail = "Muse is preparing your plan through the build relay.";
     {
       // Relay detail says whether Muse has picked the request up yet; add a timer.
       const int waited = int(view.seconds - plan_wait_started);
@@ -685,7 +685,7 @@ int main() {
             poll_at = view.seconds + 5;
             const int waited = int(view.seconds - build_started);
             view.status = std::to_string(waited / 60) + " min " + std::to_string(waited % 60) +
-                          " s   |   Relay unreachable (" + res.error + "). Retrying; your build continues on opti3.";
+                          " s   |   Relay unreachable (" + res.error + "). Retrying; your build continues on build-host.";
           } else if (res.rc < 0 && res.plan_retryable && (plan_active || res.plan.id[0])) {
             if (!plan_active) wait_plan(res.plan);
             plan_poll_at = view.seconds + 5;
@@ -775,7 +775,7 @@ int main() {
             case muse::Task::approve:
               if (muse_job(&gate, res.work.generation, res.job.c_str()) == 0) {
                 view.screen = muse::Screen::working;
-                view.detail = "Muse is writing and opti3 is compiling your approved app.";
+                view.detail = "Muse is writing and build-host is compiling your approved app.";
                 build_started = view.seconds;
                 poll_at = view.seconds;
               }
@@ -824,7 +824,7 @@ int main() {
                 else if (step.rfind("Build attempt", 0) == 0) view.detail = "Muse is fixing a build error.";
                 else if (step.rfind("Compiling", 0) == 0 || step.rfind("Preparing", 0) == 0 ||
                          step.rfind("Packaging", 0) == 0 || step.rfind("Muse sent", 0) == 0)
-                  view.detail = "opti3 is building your app for the PS5.";
+                  view.detail = "build-host is building your app for the PS5.";
                 poll_at = view.seconds + 1.5;
               }
               break;
@@ -1094,7 +1094,7 @@ int main() {
         }
       }
     } else if (view.screen==muse::Screen::connections) {
-      // The endpoint is the user's Opti3 relay; this is not account pairing.
+      // The endpoint is the user's Build Host relay; this is not account pairing.
       if (view.connection_muse && (input.is_pressed(Action::confirm) || input.is_pressed(Action::west)) && !view.busy) {
         pending_config=cfg;
         snprintf(pending_config.build_mode,sizeof pending_config.build_mode,"hybrid");
@@ -1206,7 +1206,7 @@ int main() {
           else {
             muse::Work w; w.type=view.local ? muse::Task::local_create : muse::Task::transcript; w.generation=gate.generation;
             w.text=view.edit; w.max_attempts=attempt_budgets[view.budget_choice]; w.max_seconds=time_budgets[view.budget_choice];
-            if (worker.submit(w)) { view.screen=muse::Screen::working; view.detail=view.local ? "Preparing a plan on your console." : "Sending your request to the Opti3 relay."; }
+            if (worker.submit(w)) { view.screen=muse::Screen::working; view.detail=view.local ? "Preparing a plan on your console." : "Sending your request to the build relay."; }
           }
         } else {
           snprintf(field(pending_config,index),field_cap(index),"%s",view.edit.c_str());

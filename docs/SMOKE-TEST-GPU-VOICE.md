@@ -1,8 +1,8 @@
 # Hardware smoke test — payloads and native upgrades
 
-scripts/build.sh succeeded on Opti3; logs/artifacts.log identifies the initial
+scripts/build.sh succeeded on Build Host; logs/artifacts.log identifies the initial
 payloads as x86-64 ELF. None of these steps have been run on a console by Codex.
-Use the project directory /home/opti3/services/ps5-muse on Opti3 for Docker commands;
+Use the project directory /srv/ps5-muse on Build Host for Docker commands;
 the ELFs and logs have also been copied to the Mac project.
 
 ## Hello-world acceptance
@@ -19,7 +19,7 @@ the ELFs and logs have also been copied to the Mac project.
    This hello-world is a notification, not a fullscreen gadget UI.
 6. Expected deploy output: JSONL boot and notification records. The latter includes
    the notification API return value. The deploy script saves them automatically
-   to `logs/hello-console.log` on the deployment host (Opti3 for the current setup). A loader must support returning stdout;
+   to `logs/hello-console.log` on the deployment host (Build Host for the current setup). A loader must support returning stdout;
    silence alone does not prove a crash. Hello-world does not upload to Muse yet.
 7. Report whether the notification appeared. The operator reads the saved log;
    the user should not copy/paste log contents. Kernel-level diagnosis can use the

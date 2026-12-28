@@ -101,7 +101,7 @@ and one host CPU allocation. The first counter completed in 47.091 seconds
 (214 output tokens), and the model repaired an injected syntax fault from the
 real Lua parser's diagnostic in 58.900 seconds (214 tokens). Runtime and exact
 counter-value checks passed. The full boundary/generation/repair test took
-180.818 seconds and peaked at 1,484,304 KiB RSS. This was CPU inference on Opti3;
+180.818 seconds and peaked at 1,484,304 KiB RSS. This was CPU inference on Build Host;
 it says nothing about PS5 throughput. The Lua source, every failed attempt and
 the log are retained under `dist/musestation-coder-check` and
 `logs/musestation-coder-model-check.log`.
@@ -186,7 +186,7 @@ package delivery. Offline mode must not silently send local jobs to that service
 ## Reproduce the host model checks
 
 Use the already built `ps5-muse-gpu` image and cached, hash-verified model assets
-on Opti3. The harness is CPU-only despite the image name. Run one heavy model
+on Build Host. The harness is CPU-only despite the image name. Run one heavy model
 check at a time; do not compare these timings with console or GPU measurements.
 
 ```sh

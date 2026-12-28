@@ -1,5 +1,7 @@
 # Isolated unattended build test
 
+> Replace example address `192.0.2.20` with your private relay address.
+
 **Status, 2026-10-20: complete.** The isolated request → plan → operator approval
 → Muse source → Docker compile/package → Muse result-handling cycle passed.
 The package and diagnostics were independently verified; the owner reports Muse
@@ -15,11 +17,11 @@ midnight locally on October 20. It uses Compose project
 `musestation-unattended-test`, private runtime directory
 `runtime/muse-unattended-test/` and loopback console port `18870`. The provider
 initially used loopback port `18871` with a separate temporary HTTPS tunnel, then
-bound only the private LAN address `192.168.5.54:18871` for the named route below.
+bound only the private LAN address `192.0.2.20:18871` for the named route below.
 Both test listeners are now stopped. The test used distinct credentials; the
 normal named hostname and worker were not changed.
 
-Preflight completed at `2026-10-20T07:01:50Z` on Opti3. An independent public
+Preflight completed at `2026-10-20T07:01:50Z` on Build Host. An independent public
 outbox read from the development Mac also passed at `07:03:29Z`.
 
 | Check | Observed result |
@@ -78,7 +80,7 @@ The owner created this published application:
 | Existing tunnel | The one already serving the normal MuseStation API. |
 | New hostname | `musestation-test-api.interestingsoup.com` |
 | Service type | `HTTP` |
-| Service URL | `192.168.5.54:18871` |
+| Service URL | `192.0.2.20:18871` |
 | Path | Leave blank. |
 
 It is an additional route; the normal route was retained. Cloudflare documents
@@ -155,7 +157,7 @@ editing or retrying it: blue/green/orange cycle on Cross press edges, Square res
 Circle exit, and no additional network features or assets. Code review and
 compilation do not establish controller, rendering or launch behavior on hardware.
 
-Private evidence is retained under `runtime/muse-unattended-test/` on Opti3 and
+Private evidence is retained under `runtime/muse-unattended-test/` on Build Host and
 `runtime/handoff/unattended-build-evidence/` on the development Mac: saved request
 and approval bodies, reviewed revision, accepted receipts, raw source and outbox,
 diagnostics, compiler input/logs, build receipt, package report, artifact and
@@ -175,7 +177,7 @@ The owner relayed Muse's completion report after independent artifact verificati
 | Normal worker | Connector, worker and cursor **2** unchanged. |
 
 The scheduler, private checkpoint and self-disable are owner-reported evidence;
-they cannot be inspected from Opti3. Per-run UUIDs and the individual plan/source
+they cannot be inspected from Build Host. Per-run UUIDs and the individual plan/source
 scheduled times were not supplied. The final run time and matching job, source
 and artifact values correlate the report with this isolated attempt. An operator
 outbox GET alone would not establish that Muse saved its checkpoint.
@@ -195,7 +197,7 @@ The operator stopped the test Compose project at `2026-10-20T08:25:53.824Z`
 
 The owner report and teardown checks are saved privately as
 `reports/muse-completion-report.json` and `reports/teardown.json` alongside the
-completion evidence on Opti3, with copies in the development Mac's evidence
+completion evidence on Build Host, with copies in the development Mac's evidence
 folder. This closes the single host-only unattended build test.
 
 ## Preserve the running connector

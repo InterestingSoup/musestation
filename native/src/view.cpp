@@ -232,9 +232,9 @@ void render(gfx::Renderer &r, const ui::Fonts &f, const View &v, int width,
       label(d,f.regular,f.regular.font->fit(v.status,22,1700),96,925,22,muted);
   } else if (v.screen == Screen::connections) {
     card(d,{96,380,1728,500});
-    label(d,f.semibold,v.connection_muse?"OPTI3 BUILD SERVER / MUSE RELAY":"PROVIDER CONNECTIONS",132,440,26,mint);
+    label(d,f.semibold,v.connection_muse?"BUILD SERVER / MUSE RELAY":"PROVIDER CONNECTIONS",132,440,26,mint);
     ui::paragraph(d,f.regular,v.connection_muse
-      ?"Opti3 receives your transcript and exchanges a request with Muse through your configured shared folder. The plan appears here when Muse returns it. You review and approve before the server builds."
+      ?"Build Host receives your transcript and exchanges a request with Muse through your configured shared folder. The plan appears here when Muse returns it. You review and approve before the server builds."
       :"Muse is the first development provider. OpenAI and other providers are planned; each will use its supported account or key connection.",132,502,30,1610,44,white,5);
     ui::paragraph(d,f.regular,v.connection_muse
       ?"Press X to configure the relay's LAN address. Muse must be able to read and write the shared exchange folder. This flow does not use Bluetooth pairing, an SDK token, or a linked-account status."

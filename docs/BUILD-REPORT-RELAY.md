@@ -1,13 +1,15 @@
 # MuseStation 01.003.000 — Hybrid relay candidate
 
+> Replace example address `192.0.2.20` with your private relay address.
+
 Build output and log paths below refer to the developer’s retained verification
 files. They are not downloads in this Git checkout; public binary release assets
 have not been uploaded.
 
 This is the preserved 01.003.000 report. The current recovery/authentication candidate is in [BUILD-REPORT-REVIEW.md](BUILD-REPORT-REVIEW.md).
 
-Built 2026-10-19 on Opti3 in Docker. The current path is local speech/typing on
-PS5, Muse-authored plans/source through an exchange, Opti3 compilation, then
+Built 2026-10-19 on Build Host in Docker. The current path is local speech/typing on
+PS5, Muse-authored plans/source through an exchange, Build Host compilation, then
 verified console download/install/launch. No real Muse account connection or PS5
 execution has been verified. Firmware 12.40 native payload compatibility remains
 an external hardware prerequisite.
@@ -86,7 +88,7 @@ The full-stack package was **38,054,688 bytes**, SHA-256
 `ea382d0ac37b981b5ad70777c01a05fdc9ba4fbc672fe199bfa7dfd4a5a5ce9b`, assigned
 `PPSA99000`. Its independent fixture database is separate from production.
 
-Production is deployed at **http://192.168.5.54:8860**. The API is healthy and the
+Production is deployed at **http://192.0.2.20:8860**. The API is healthy and the
 worker heartbeat is current. The provider listener is bound only to host loopback
 port 8861; authenticated access and rejection of unauthenticated access were checked.
 Production contains zero fixture requests, jobs or logs. Homepage's API confirmed
@@ -100,8 +102,8 @@ Compiler image: `sha256:fb763b1836b5c05b89e54d1f8d6d3621c30682931744aa5c2c56fb2d
 Packager image: `sha256:20d470e8ebdc7f49dc67c342ecc1922ca789aaf4ffaa0988b62ea3f04a59f858`.
 Native kit manifest SHA-256:
 `687a5605557b58ed1a954f59f228bdb198aa267cdd767d2a8bc999a2aeab86d1`.
-The local exchange is `/home/opti3/services/ps5-muse/runtime/exchange`.
-The provider credential is stored privately on Opti3; no credential is embedded
+The local exchange is `/srv/ps5-muse/runtime/exchange`.
+The provider credential is stored privately on Build Host; no credential is embedded
 in the package, source archive or this report. No actual Muse connector is active.
 
 ## Current limits and hardware handoff

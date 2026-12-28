@@ -61,8 +61,8 @@ project's existing native setup, run as the trusted administrator:
 
 ```sh
 python3 relay/build/prepare-kit.py \
-  --project /home/opti3/services/ps5-muse \
-  --output /home/opti3/services/ps5-muse/runtime/native-kit-v1
+  --project /srv/ps5-muse \
+  --output /srv/ps5-muse/runtime/native-kit-v1
 ```
 
 This copies selected pristine `vendor/native-ui` sources, SDK v0.42, cached zlib
@@ -147,8 +147,8 @@ Reproduce in a new, empty job directory:
 
 ```sh
 python3 relay/build/smoke.py \
-  --kit /home/opti3/services/ps5-muse/runtime/native-kit-v1 \
-  --job /home/opti3/services/ps5-muse/runtime/relay-smoke-new \
+  --kit /srv/ps5-muse/runtime/native-kit-v1 \
+  --job /srv/ps5-muse/runtime/relay-smoke-new \
   --compiler-image "$MUSE_BUILD_IMAGE" \
   --package-image "$MUSE_PACKAGE_IMAGE"
 ```

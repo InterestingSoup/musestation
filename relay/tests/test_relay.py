@@ -697,12 +697,12 @@ class HTTPCase(StoreCase):
         self.assertIn(self.console_token.decode(), raw.decode())
         status, raw, _ = self.call(self.console, "GET", "/setup-config", auth=False)
         self.assertEqual(json.loads(raw), {"relay_token": self.console_token.decode(), "shadowmount_url": "http://127.0.0.1:10101"})
-        form = b"console_ip=192.168.4.56&server_url=http%3A%2F%2F192.168.5.54%3A8860&relay_token=ignored&ps5lm_url=&evil=1"
+        form = b"console_ip=192.168.1.30&server_url=http%3A%2F%2F192.168.1.20%3A8860&relay_token=ignored&ps5lm_url=&evil=1"
         status, _, _ = self.call(self.console, "POST", "/setup", auth=False, raw=form,
                                  headers={"Content-Type": "application/x-www-form-urlencoded"})
         self.assertEqual(status, 200)
         status, raw, _ = self.call(self.console, "GET", "/setup-config", auth=False)
-        self.assertEqual(json.loads(raw), {"console_ip": "192.168.4.56", "server_url": "http://192.168.5.54:8860",
+        self.assertEqual(json.loads(raw), {"console_ip": "192.168.1.30", "server_url": "http://192.168.1.20:8860",
                                            "relay_token": self.console_token.decode()})
         status, raw, _ = self.call(self.console, "GET", "/setup-config", auth=False)
         self.assertNotIn("console_ip", json.loads(raw))

@@ -12,11 +12,11 @@ without replacing that history.
 |---|---|
 | GitHub repository | Versioned source, Docker definitions, build scripts, dependency locks, tests and documentation |
 | Development Mac | Editing and Git operations; it does not need a working Docker daemon when builds run remotely |
-| Opti3, or another Linux x86-64 Docker host | SDK/native/package compilation, relay API, exchange and compiler worker |
+| Build Host, or another Linux x86-64 Docker host | SDK/native/package compilation, relay API, exchange and compiler worker |
 | PS5 | Installed MuseStation title, local engines and generated apps; hardware validation remains pending |
 | GitHub Pages | Static files from `site/` only |
 
-The development checkout and Opti3 deployment retain the folder name `ps5-muse`.
+The development checkout and Build Host deployment retain the folder name `ps5-muse`.
 That does not make them separate repositories. New clones normally use
 `musestation`. Absolute runtime paths are configured in `.env.relay`, so renaming
 an existing deployment directory is unnecessary.
@@ -32,7 +32,7 @@ trees, SDK releases and model weights. The native UI kit used for compilation is
 preserved in `vendor/native-ui/` with its source revision, GPL license, font
 licenses and third-party notices. Its upstream GitHub URL returned 404 during
 publication, so a new checkout uses this snapshot rather than relying on another
-download. The snapshot's non-documentation files match the kit on Opti3; generated
+download. The snapshot's non-documentation files match the kit on Build Host; generated
 upstream documentation screenshots are omitted. Other downloadable dependencies
 still require network access. The small, hash-verified Muse companion SDK
 subset is included with its Apache license; that prototype remains separate
@@ -48,7 +48,7 @@ checksums, verification report and corresponding-source archive as described in
 ## Working on the same code
 
 Make changes in a checkout, review the diff, commit, and push to this repository.
-It is equally possible to do that on the Mac or on Opti3. There is no requirement
+It is equally possible to do that on the Mac or on Build Host. There is no requirement
 to push Docker's running files or container layers back to GitHub.
 
 Before updating a deployment, check for local source changes and preserve them:
@@ -87,7 +87,7 @@ describe what was compiled and tested before publication.
 ## Consolidation checks — 2026-10-19
 
 A source-only export of the staged Git tree was checked in a separate temporary
-directory on Opti3, away from the live runtime:
+directory on Build Host, away from the live runtime:
 
 - All 81 relay tests passed in Docker with network access disabled.
 - The relay Docker image built successfully from that exported source.

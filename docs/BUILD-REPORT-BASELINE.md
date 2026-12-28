@@ -1,6 +1,6 @@
 # Build report — 2026-10-19
 
-This is a native homebrew candidate built in Docker on Opti3, with source and
+This is a native homebrew candidate built in Docker on Build Host, with source and
 retrieved artifacts in the Mac workspace. No PS5 installation, microphone,
 rendering, performance or firmware compatibility test has been performed.
 

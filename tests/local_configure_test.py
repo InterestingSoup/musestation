@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as tmp:
     hybrid = json.loads(path.read_text())
     assert hybrid["build_mode"] == "hybrid" and hybrid["hybrid_provider"] == "muse" and hybrid["phone_port"] == 0 and not hybrid["audio_in_module"]
     assert hybrid["relay_token"] == "a" * 64 and hybrid["shadowmount_url"] == "http://127.0.0.1:10101"
-    invalid_smp = subprocess.run(["python3", "scripts/configure.py", "--output", str(pathlib.Path(tmp)/"bad-smp.json")], env=env | {"MUSE_SHADOWMOUNT_URL": "http://192.168.5.22:10101"}, stdin=subprocess.DEVNULL, capture_output=True)
+    invalid_smp = subprocess.run(["python3", "scripts/configure.py", "--output", str(pathlib.Path(tmp)/"bad-smp.json")], env=env | {"MUSE_SHADOWMOUNT_URL": "http://192.168.1.40:10101"}, stdin=subprocess.DEVNULL, capture_output=True)
     assert invalid_smp.returncode and not (pathlib.Path(tmp)/"bad-smp.json").exists()
     for origin in ("http://8.8.8.8", "http://[2001:4860:4860::8888]", "http://100.64.0.1"):
         result = subprocess.run(["python3", "scripts/configure.py", "--output", str(pathlib.Path(tmp)/"public.json")], env=env | {"MUSE_SERVER_URL": origin}, stdin=subprocess.DEVNULL, capture_output=True)

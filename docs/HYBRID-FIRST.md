@@ -1,7 +1,7 @@
 # MuseStation: Hybrid with Muse first
 
-The current connection decision is **Muse → Opti3 job relay → PS5**, using the
-[Muse exchange](MUSE-EXCHANGE.md). Muse writes plans and C++ source. Opti3 compiles
+The current connection decision is **Muse → Build Host job relay → PS5**, using the
+[Muse exchange](MUSE-EXCHANGE.md). Muse writes plans and C++ source. Build Host compiles
 and packages approved jobs. MuseStation handles local voice, review, download,
 installation and launch. This supersedes the earlier Bluetooth companion proposal.
 
