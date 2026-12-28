@@ -690,22 +690,28 @@ class HTTPCase(StoreCase):
         self.assertEqual(status, 200)
         self.assertFalse(json.loads(raw)["muse_connector_verified"])
 
+    def test_setup_and_phone_require_console_authentication(self):
+        for route in ("/setup", "/phone", "/setup-config", "/phone/poll"):
+            for method in ("GET", "POST"):
+                status, body, _ = self.call(self.console, method, route, auth=False)
+                self.assertEqual(status, 401)
+                self.assertNotIn(self.console_token, body)
+
     def test_phone_setup_form_hands_config_to_console_once(self):
-        status, raw, headers = self.call(self.console, "GET", "/setup", auth=False)
+        status, raw, headers = self.call(self.console, "GET", "/setup")
         self.assertEqual(status, 200)
         self.assertIn("text/html", headers["Content-Type"])
-        self.assertIn(self.console_token.decode(), raw.decode())
-        status, raw, _ = self.call(self.console, "GET", "/setup-config", auth=False)
-        self.assertEqual(json.loads(raw), {"relay_token": self.console_token.decode(), "shadowmount_url": "http://127.0.0.1:10101"})
-        form = b"console_ip=192.168.1.30&server_url=http%3A%2F%2F192.168.1.20%3A8860&relay_token=ignored&ps5lm_url=&evil=1"
-        status, _, _ = self.call(self.console, "POST", "/setup", auth=False, raw=form,
+        self.assertNotIn(self.console_token, raw)
+        form = b"console_ip=192.168.1.30&server_url=ignored&relay_token=ignored&evil=1"
+        status, _, _ = self.call(self.console, "POST", "/setup", raw=form,
                                  headers={"Content-Type": "application/x-www-form-urlencoded"})
         self.assertEqual(status, 200)
-        status, raw, _ = self.call(self.console, "GET", "/setup-config", auth=False)
-        self.assertEqual(json.loads(raw), {"console_ip": "192.168.1.30", "server_url": "http://192.168.1.20:8860",
-                                           "relay_token": self.console_token.decode()})
-        status, raw, _ = self.call(self.console, "GET", "/setup-config", auth=False)
+        status, raw, _ = self.call(self.console, "GET", "/setup-config")
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(raw), {"console_ip": "192.168.1.30"})
+        status, raw, _ = self.call(self.console, "GET", "/setup-config")
         self.assertNotIn("console_ip", json.loads(raw))
+        self.assertNotIn(self.console_token, raw)
         # Provider routes that parse queries keep working next to the form handler.
         self.assertEqual(self.call(self.provider, "GET", "/provider/outbox?after=0", auth=True)[0], 200)
 

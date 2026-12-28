@@ -185,8 +185,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.close_connection = True
                     return
                 raise RelayError(404, "Unknown provider resource")
-            if not (method == "GET" and path.path in ("/", "/health", "/setup-config", "/setup", "/phone") and not path.query) and \
-               not (method == "POST" and path.path in ("/setup", "/phone") and not path.query):
+            if not (method == "GET" and path.path in ("/", "/health") and not path.query):
                 self.authenticate()
             if path.query:
                 raise RelayError(400, "Unexpected query parameters")
@@ -196,16 +195,8 @@ class Handler(BaseHTTPRequestHandler):
                 with app._setup_lock:
                     pending = app.pending_setup_config
                     app.pending_setup_config = None
-                if pending:
-                    return self.reply(200, {**pending, "relay_token": app.console_token.decode("ascii")})
-                return self.reply(200, {
-                    "relay_token": app.console_token.decode("ascii"),
-                    "shadowmount_url": "http://127.0.0.1:10101",
-                })
+                return self.reply(200, pending or {"shadowmount_url": "http://127.0.0.1:10101"})
             if method == "GET" and path.path == "/setup":
-                host = self.headers.get("Host") or "127.0.0.1:8860"
-                relay_url = f"http://{host}"
-                token = app.console_token.decode("ascii")
                 html = f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -228,11 +219,7 @@ button:active{{background:#3ad0b0}}
 <form id="f" method="POST" action="/setup">
 <label>Console IP</label>
 <input name="console_ip" placeholder="192.168.x.x" required>
-<label>Server URL</label>
-<input name="server_url" value="{relay_url}" required>
-<label>Console Token</label>
-<input name="relay_token" value="{token}" readonly>
-<div class="hint">Pre-filled from relay — do not change.</div>
+<p>Configure the relay address and token directly on the console.</p>
 <label>PS5LM URL <span style="color:#5a7a80">(optional)</span></label>
 <input name="ps5lm_url" placeholder="http://...">
 <label>Speech URL <span style="color:#5a7a80">(optional)</span></label>
@@ -246,7 +233,8 @@ button:active{{background:#3ad0b0}}
 document.getElementById('f').onsubmit=async e=>{{
   e.preventDefault();
   const fd=new FormData(e.target);
-  await fetch('/setup',{{method:'POST',body:new URLSearchParams(fd)}});
+  const result = await fetch('/setup',{{method:'POST',body:new URLSearchParams(fd)}});
+  if (!result.ok) {{ alert("Request denied. Check your authenticated connection."); location.reload(); return; }}
   document.getElementById('f').style.display='none';
   document.getElementById('ok').style.display='block';
 }};
@@ -265,14 +253,13 @@ document.getElementById('f').onsubmit=async e=>{{
             if method == "POST" and path.path == "/setup":
                 raw_body = self.body(8192)
                 params = {k: v[0] for k, v in parse_qs(raw_body.decode("utf-8", errors="replace")).items() if v}
-                allowed = {"console_ip", "server_url", "relay_token", "ps5lm_url",
+                allowed = {"console_ip", "ps5lm_url",
                            "speech_url", "audio_in_module", "shadowmount_url"}
                 config = {k: v for k, v in params.items() if k in allowed and v}
                 with app._setup_lock:
                     app.pending_setup_config = config
                 return self.reply(200, {"ok": True})
             if method == "GET" and path.path == "/phone":
-                host = self.headers.get("Host") or "127.0.0.1:8860"
                 html = f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -299,7 +286,8 @@ async function send(){{
   if(!t)return;
   document.getElementById('b').disabled=true;
   document.getElementById('b').textContent='Sending...';
-  await fetch('/phone',{{method:'POST',headers:{{'Content-Type':'text/plain'}},body:t}});
+  const result = await fetch('/phone',{{method:'POST',headers:{{'Content-Type':'text/plain'}},body:t}});
+  if (!result.ok) {{ alert("Request denied. Check your authenticated connection."); location.reload(); return; }}
   document.getElementById('b').style.display='none';
   document.getElementById('ok').style.display='block';
 }}

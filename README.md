@@ -356,3 +356,17 @@ See [website hosting](docs/HOSTING.md) for GitHub Pages and the intended
 MuseStation source is **GPL-3.0-or-later**; see [LICENSE](LICENSE) and source-file
 notices. Dependencies, fonts and model weights retain their respective licenses.
 Their notices and model provenance accompany the package and source archive.
+
+### Relay setup security update
+
+The relay is opt-in and stays stopped after a host reboot. Rebuild the image
+before using the updated source. Configure the server URL and console token
+locally on the console. The relay no longer returns or fills the console token.
+Use a private, encrypted connection. Keep the console listener off public routes.
+For browser forms, use a private authenticated gateway that supplies the console
+Bearer credential on every request, including form submissions. Direct QR links
+without authentication will return 401. Never put credentials in the URL.
+
+Older clients that expect anonymous setup need manual configuration. Treat any
+token previously served by an exposed relay as potentially disclosed and replace
+it before reconnecting the relay.

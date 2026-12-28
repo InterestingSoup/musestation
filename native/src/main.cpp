@@ -107,12 +107,9 @@ bool setup_poll_start(const muse_config &config) {
   pthread_mutex_lock(&setup_poll.mutex);
   bool ok = !setup_poll.running && !setup_poll.done;
   if (ok) {
-    // /setup-config is the unauthenticated route that hands out the token, so
-    // send it without one: the client only adds (and insists on) the relay
-    // token when the request origin equals config.server_url.
+    // Poll only the saved relay, using its existing console authentication.
     snprintf(setup_poll.origin, sizeof setup_poll.origin, "%s", config.server_url);
     setup_poll.config = config;
-    setup_poll.config.server_url[0] = 0;
     setup_poll.config.timeout_ms = 3000;
     pthread_t thread;
     pthread_attr_t attr;
@@ -405,24 +402,23 @@ int main() {
       snprintf(field(pending_config, i), field_cap(i), "%s", v.c_str());
       return true;
     };
-    std::string v, ip, url;
-    const bool full = get("console_ip", ip) && get("server_url", url);
+    std::string v, ip;
+    const bool full = get("console_ip", ip);
     if (full) {
       static const char *keys[] = {"console_ip", "server_url", "ps5lm_url", "speech_url",
                                    "audio_in_module", "relay_token", "shadowmount_url"};
       for (int i = 0; i < 7; ++i)
-        if (get(keys[i], v) && !put(i, v)) { view.error = "The phone form sent a value that is too long."; return false; }
+        if (i != 1 && i != 5 && get(keys[i], v) && !put(i, v)) { view.error = "The phone form sent a value that is too long."; return false; }
       view.edit = field(pending_config, setup_fields[view.field_index]);
       view.error = "Settings received from your phone. Applying now.";
       return true;
     }
     bool filled = false;
-    if (!pending_config.relay_token[0] && get("relay_token", v) && put(5, v)) filled = true;
     if (!pending_config.shadowmount_url[0] && get("shadowmount_url", v) && put(6, v)) filled = true;
     if (filled) {
       int cur = setup_fields[view.field_index];
       if ((cur == 5 || cur == 6) && view.edit.empty()) view.edit = field(pending_config, cur);
-      view.error = "Token filled in from the relay. Press R1 through the optional fields.";
+      view.error = "Optional settings received. Press R1 through the optional fields.";
     }
     return false;
   };
@@ -460,7 +456,8 @@ int main() {
         if (!poll_error.empty()) view.error = "Cannot reach the relay: " + poll_error;
         else if (view.error.rfind("Cannot reach the relay", 0) == 0) view.error.clear();
         if (apply_setup_reply(reply)) apply_settings();
-      } else if (view.seconds >= setup_poll_at && setup_poll_start(pending_config)) {
+      } else if (view.seconds >= setup_poll_at && configured && cfg.relay_token[0] &&
+                 std::string(cfg.server_url) == pending_config.server_url && setup_poll_start(cfg)) {
         static int started = 0;
         if (started++ < 3) setup_debug("poll start #%d origin=%s mode=%s provider=%s", started,
                                        pending_config.server_url, pending_config.build_mode,
